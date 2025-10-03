@@ -1,0 +1,19 @@
+<!-- Extiende la plantilla base -->
+{% extends 'tareas/base.html' %}
+<!-- Bloque de contenido -->
+{% block content %}
+<!-- Título de confirmación de eliminación -->
+<h1>Eliminar tarea</h1>
+<!-- Pregunta de confirmación mostrando el objeto a eliminar -->
+<p>¿Seguro que quieres eliminar "{{ object }}"?</p>
+<!-- Formulario para confirmar eliminación -->
+<form method='post'>
+  <!-- Token CSRF -->
+  {% csrf_token %}
+  <!-- Botón para confirmar eliminación -->
+  <button class='btn btn-danger' type='submit'>Sí, eliminar</button>
+  <!-- Enlace para cancelar -->
+  <a class='btn btn-link' href='{% url 'tarea_list' %}'>Cancelar</a>
+</form>
+<!-- Fin del bloque -->
+{% endblock %}

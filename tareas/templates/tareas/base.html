@@ -1,0 +1,135 @@
+<!-- Declaración del tipo de documento HTML5 -->
+<!doctype html>
+<!-- Elemento raíz HTML con idioma español -->
+<html lang='es'>
+<!-- Cabecera del documento con metadatos y enlaces a estilos -->
+<head>
+  <!-- Codificación de caracteres UTF-8 -->
+  <meta charset='utf-8'>
+  <!-- Configuración de viewport para dispositivos móviles -->
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <!-- Título de la página web -->
+  <title>Gestor de Tareas</title>
+  <!-- Enlace a Bootstrap CSS desde CDN para estilos base -->
+  <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'>
+  <!-- Estilos CSS personalizados para tema cyberpunk -->
+  <style>
+    body {
+      background: #0a0a0a;
+      color: #00ff99;
+      font-family: 'Orbitron', sans-serif;
+      background-image:
+        linear-gradient(90deg, rgba(0,255,0,0.1) 1px, transparent 1px),
+        linear-gradient(rgba(0,255,0,0.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .container {
+      background: #111;
+      border: 2px solid #00ff99;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow:
+        0 0 15px #00ff99,
+        inset 0 0 10px #00ff99;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #00ff99;
+      text-shadow:
+        0 0 5px #00ff99,
+        0 0 10px #00ff99;
+    }
+    .btn-primary {
+      background: linear-gradient(45deg, #00ff99, #004d00);
+      border: 1px solid #00ff99;
+      box-shadow:
+        0 0 8px #00ff99,
+        inset 0 0 5px #004d00;
+      color: #000;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #00ffcc, #006600);
+      box-shadow:
+        0 0 15px #00ffcc,
+        inset 0 0 8px #006600;
+      color: #fff;
+    }
+    .btn-danger {
+      background: linear-gradient(45deg, #ff3300, #660000);
+      border: 1px solid #ff3300;
+      box-shadow:
+        0 0 8px #ff3300,
+        inset 0 0 5px #660000;
+      color: #fff;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .btn-danger:hover {
+      background: linear-gradient(45deg, #ff6633, #990000);
+      box-shadow:
+        0 0 15px #ff6633,
+        inset 0 0 8px #990000;
+    }
+    .btn-secondary {
+      background: linear-gradient(45deg, #003366, #001a33);
+      border: 1px solid #00ff99;
+      box-shadow:
+        0 0 8px #00ff99,
+        inset 0 0 5px #001a33;
+      color: #00ff99;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      background: linear-gradient(45deg, #006699, #003366);
+      box-shadow:
+        0 0 15px #00ff99,
+        inset 0 0 8px #003366;
+      color: #00ffcc;
+    }
+    .list-group-item {
+      background: #111;
+      border: 1px solid #00ff99;
+      color: #00ff99;
+      box-shadow:
+        0 0 5px #00ff99;
+    }
+    .list-group-item a {
+      color: #00ff99;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .list-group-item a:hover {
+      color: #00ffcc;
+      text-shadow: 0 0 5px #00ffcc;
+    }
+    .text-muted {
+      color: #009966 !important;
+    }
+    nav a {
+      color: #00ff99;
+      text-decoration: none;
+      margin-right: 10px;
+      font-weight: bold;
+      text-shadow: 0 0 5px #00ff99;
+    }
+    nav a:hover {
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+  </style>
+</head>
+<!-- Cuerpo del documento con clases de Bootstrap para contenedor y margen superior -->
+<body class='container mt-4'>
+  <!-- Barra de navegación con margen inferior -->
+  <nav class='mb-4'>
+    <!-- Enlace a la página de inicio (lista de tareas) -->
+    <a href='{% url 'tarea_list' %}'>Inicio</a> |
+    <!-- Enlace al panel de administración -->
+    <a href='/admin/'>Admin</a>
+  </nav>
+  <!-- Bloque de contenido que será reemplazado por las plantillas hijas -->
+  {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!-- Extiende la plantilla base -->
+{% extends 'tareas/base.html' %}
+<!-- Bloque de contenido -->
+{% block content %}
+<!-- Título de la tarea -->
+<h1>{{ tarea.titulo }}</h1>
+<!-- Descripción de la tarea -->
+<p>{{ tarea.descripcion }}</p>
+<!-- Muestra la prioridad -->
+<p>Prioridad: {{ tarea.prioridad }}</p>
+<!-- Estado de vigencia -->
+<p>Vigente: {{ tarea.vigente }}</p>
+<!-- Fecha de creación -->
+<p>Creada: {{ tarea.fecha_creacion }}</p>
+<!-- Fecha límite -->
+<p>Fecha límite: {{ tarea.fecha_limite }}</p>
+<!-- Enlaces para acciones: editar, eliminar, volver -->
+<p>
+  <a class='btn btn-secondary' href='{% url 'tarea_update' tarea.pk %}'>Editar</a>
+  <a class='btn btn-danger' href='{% url 'tarea_delete' tarea.pk %}'>Eliminar</a>
+  <a class='btn btn-link' href='{% url 'tarea_list' %}'>Volver</a>
+</p>
+<!-- Fin del bloque -->
+{% endblock %}

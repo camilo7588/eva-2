@@ -1,0 +1,31 @@
+<!-- Extiende la plantilla base para mantener consistencia en el diseño -->
+{% extends 'tareas/base.html' %}
+<!-- Bloque de contenido que se inserta en la plantilla base -->
+{% block content %}
+<!-- Título de la página -->
+<h1>Tareas</h1>
+<!-- Enlace para crear una nueva tarea, usando clases de Bootstrap para estilo -->
+<p><a class='btn btn-primary' href='{% url 'tarea_create' %}'>Crear nueva tarea</a></p>
+<!-- Lista de tareas usando clases de Bootstrap -->
+<ul class='list-group'>
+  <!-- Bucle que itera sobre todas las tareas -->
+  {% for tarea in tareas %}
+    <!-- Elemento de lista para cada tarea, con diseño flexible -->
+    <li class='list-group-item d-flex justify-content-between align-items-center'>
+      <div>
+        <!-- Enlace al detalle de la tarea, mostrando el título -->
+        <a href='{% url 'tarea_detail' tarea.pk %}'>{{ tarea.titulo }}</a>
+        <!-- Información adicional: prioridad y estado de vigencia -->
+        <small class='text-muted'> - Prioridad: {{ tarea.prioridad }} - {% if tarea.vigente %}Vigente{% else %}No vigente{% endif %}</small>
+      </div>
+      <!-- Botones para editar y eliminar la tarea -->
+      <a class='btn btn-warning btn-sm' href='{% url 'tarea_update' tarea.pk %}'>Editar</a>
+      <a class='btn btn-danger btn-sm' href='{% url 'tarea_delete' tarea.pk %}'>Eliminar</a>
+    </li>
+  <!-- Si no hay tareas, muestra un mensaje -->
+  {% empty %}
+    <li class='list-group-item'>No hay tareas.</li>
+  {% endfor %}
+</ul>
+<!-- Fin del bloque de contenido -->
+{% endblock %}
